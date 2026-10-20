@@ -20,3 +20,15 @@ data/processed/*.xlsx
 
 # Arquivos locais de ambiente
 .env
+
+# Ambientes virtuais adicionais
+.venv-*/
+
+# Backups e versões intermediárias do dashboard
+app_backup*.py
+app_antes_reorganizacao.py
+app_versao_validada.py
+notebooks/app.py
+
+# Arquivos gerados pelo editor
+.vscode/

@@ -1,119 +1,156 @@
-# Mixed Comunicação e Marketing — Consultoria de Dados
+# Mixed Comunicação e Marketing | Consultoria em Dados
 
-Projeto de análise de dados desenvolvido para apoiar a gestão financeira, comercial e operacional da Mixed Comunicação e Marketing, pequeno escritório de comunicação localizado no Rio de Janeiro.
+**Projeto de portfólio em Análise de Dados e Business Intelligence**
 
-## Contexto do negócio
+Análise integrada dos resultados financeiros, comerciais e operacionais de uma agência de comunicação, utilizando Python, Pandas, Excel e Streamlit.
 
-A Mixed possui uma equipe de 5 profissionais — 2 sócios e 3 empregados — e uma carteira de aproximadamente 10 a 15 clientes.
+O projeto simula uma consultoria de dados para uma pequena empresa, desde o diagnóstico e tratamento das bases até a construção de um dashboard executivo e a elaboração de recomendações de negócio.
 
-A empresa atua com:
+> **Nota:** projeto demonstrativo desenvolvido com dados fictícios. Os resultados não representam informações financeiras ou operacionais reais da empresa.
 
-- Assessoria de imprensa;
-- Comunicação corporativa;
-- Conteúdo;
-- Design;
-- Contratos mensais;
-- Projetos pontuais.
+## 1. Contexto e desafio
 
-Com diferentes frentes de trabalho e modelos de contratação, a organização dos dados tornou-se importante para acompanhar a evolução da receita, entender a utilização da equipe, avaliar clientes e projetos e apoiar decisões comerciais.
+A Mixed Comunicação e Marketing atua em assessoria de imprensa, comunicação corporativa, produção de conteúdo e design, por meio de contratos mensais e projetos pontuais.
 
-## Desafio
+O cenário analisado contempla uma equipe de cinco profissionais e uma carteira de clientes com diferentes demandas e modelos de contratação.
 
-A empresa possui informações distribuídas entre diferentes controles operacionais. O desafio da consultoria é transformar esses registros em uma visão integrada da operação.
+O desafio foi integrar informações originalmente distribuídas em sete bases de dados, permitindo responder a perguntas como:
 
-A análise busca responder, entre outras, perguntas como:
+- Como o faturamento evoluiu ao longo do tempo?
+- Quais clientes representam maior participação na receita?
+- Qual a relação entre faturamento e horas registradas?
+- Os projetos estão respeitando as estimativas de esforço?
+- Como estão distribuídas as entregas de comunicação?
+- Qual o desempenho do funil comercial?
 
-- Quais clientes representam maior parcela da receita?
-- Como a receita recorrente evolui ao longo do tempo?
-- Quais projetos apresentam maior consumo de horas?
-- Como a capacidade da equipe está distribuída entre clientes e serviços?
-- Quais canais comerciais geram oportunidades mais qualificadas?
-- Onde existem sinais de risco ou oportunidades de crescimento?
+## 2. Resultados principais
 
-## Objetivo da consultoria
+**Período analisado:** janeiro de 2025 a junho de 2026.
 
-Construir uma visão analítica da operação que permita à gestão acompanhar indicadores, identificar gargalos e tomar decisões baseadas em dados.
+| Indicador | Resultado |
+|---|---:|
+| Faturamento histórico | R$ 987.156,00 |
+| Clientes faturados | 15 |
+| Faturas registradas | 190 |
+| Receita por hora comparável | R$ 181,47 |
+| Projetos pontuais | 9 |
+| Entregas contratuais analisadas | 683 |
+| Leads comerciais | 128 |
+| Taxa de ganho entre oportunidades decididas | 64,29% |
 
-O trabalho será conduzido de ponta a ponta, desde a avaliação da qualidade dos dados até a apresentação dos principais achados e recomendações.
+### Insights de negócio
 
-## Escopo
+**Evolução financeira:** o faturamento mensal cresceu aproximadamente 74,2% entre janeiro de 2025 e junho de 2026.
 
-1. **Qualidade dos dados** — identificação de duplicidades, campos ausentes, inconsistências e problemas de padronização.
-2. **Tratamento e modelagem** — preparação das bases para análise.
-3. **Análise financeira** — receita recorrente, projetos pontuais, concentração de faturamento e pagamentos em aberto.
-4. **Análise de clientes** — carteira, segmentos, tempo de relacionamento e concentração de receita.
-5. **Análise operacional** — horas trabalhadas, distribuição por cliente, serviço e profissional.
-6. **Análise comercial** — origem dos leads, evolução do funil, conversão e motivos de perda.
-7. **Dashboard executivo** — consolidação dos principais indicadores para acompanhamento da gestão.
-8. **Recomendações** — tradução dos achados em oportunidades e ações de negócio.
+**Concentração da carteira:** os cinco maiores clientes representaram 54,3% do faturamento histórico, indicando a importância de monitorar a dependência de contratos relevantes.
 
-## Metodologia
+**Esforço operacional:** a receita por hora apresentou diferenças significativas entre clientes. O indicador auxilia na avaliação dos contratos, mas não deve ser confundido com rentabilidade.
 
-```text
-Dados operacionais
-       ↓
-Avaliação da qualidade
-       ↓
-Tratamento e padronização
-       ↓
-Modelagem
-       ↓
-Análise exploratória
-       ↓
-Indicadores de negócio
-       ↓
-Dashboard
-       ↓
-Insights e recomendações
-```
+**Planejamento de projetos:** oito dos nove projetos pontuais ultrapassaram as estimativas de horas, com desvio agregado de 20,3%.
 
-## Estrutura do projeto
+**Qualidade comercial:** foram identificados 67 registros com inconsistências temporais, restringindo análises sobre o ciclo de vendas.
+
+## 3. Metodologia
+
+O projeto foi desenvolvido em etapas:
+
+1. **Geração e diagnóstico:** construção das bases fictícias e identificação de problemas de qualidade.
+2. **Tratamento:** padronização de campos, revisão de duplicidades e tratamento de inconsistências.
+3. **Validação:** conferência de integridade e aplicação de critérios para análise dos registros.
+4. **Análise exploratória:** investigação das dimensões financeira, operacional e comercial.
+5. **Modelagem analítica:** preparação de sete conjuntos de dados para os indicadores.
+6. **Visualização:** desenvolvimento de dashboard interativo em Streamlit.
+7. **Recomendações:** elaboração de relatório executivo com diagnósticos e propostas de melhoria.
+
+## 4. Dashboard interativo
+
+O dashboard foi desenvolvido em Streamlit e organizado em quatro áreas:
+
+| Área | Conteúdo |
+|---|---|
+| Visão Executiva | Indicadores gerais de faturamento e carteira |
+| Financeiro e Clientes | Evolução da receita, ranking e detalhamento financeiro |
+| Operações e Projetos | Receita por hora, horas da equipe, projetos e entregas |
+| Comercial | Funil, situação dos leads e taxa de ganho |
+
+O dashboard utiliza arquivos analíticos em Excel, preparados previamente com Python e Pandas.
+
+## 5. Tecnologias
+
+- **Python:** processamento e análise dos dados.
+- **Pandas e NumPy:** tratamento, validação e cálculos.
+- **Jupyter Notebook:** diagnóstico e exploração.
+- **Excel e OpenPyXL:** leitura e organização dos conjuntos de dados.
+- **Plotly:** gráficos interativos.
+- **Streamlit:** desenvolvimento da aplicação.
+- **Git e GitHub:** versionamento e documentação.
+
+## 6. Estrutura do projeto
 
 ```text
 mixed-data-consulting/
-│
+├── app.py
 ├── data/
-│   ├── raw/
-│   └── processed/
-│
+│   ├── raw/             # Dados fictícios originais (locais)
+│   ├── processed/       # Bases tratadas (locais)
+│   └── analytics/       # Bases utilizadas pelo dashboard
+├── docs/
+│   └── relatorio_executivo.md
 ├── notebooks/
-│
+│   └── 01_diagnostico_dados.ipynb
 ├── src/
-│
-├── dashboard/
-│
-├── reports/
-│
-├── README.md
-└── requirements.txt
+│   └── gerar_dados.py
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Tecnologias
+## 7. Como executar
 
-- Python
-- Pandas
-- NumPy
-- Jupyter Notebook
-- Excel
-- Power BI
-- Git e GitHub
+Com Python instalado, clone o repositório e acesse a pasta do projeto.
 
-## Período analisado
+Crie um ambiente virtual:
 
-Janeiro de 2025 a junho de 2026.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-## Documentação e confidencialidade
+Instale as dependências:
 
-As informações disponibilizadas publicamente neste repositório são apresentadas de forma anonimizada ou simulada para preservar dados empresariais e informações potencialmente sensíveis. A estrutura das bases, os processos de tratamento e a metodologia de análise reproduzem um cenário de consultoria aplicado a uma pequena empresa de comunicação.
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Status do projeto
+Execute o dashboard:
 
-🟡 **Em desenvolvimento**
+```bash
+python -m streamlit run app.py
+```
 
-**Etapa atual:** estruturação das bases e avaliação da qualidade dos dados.
+O aplicativo ficará disponível localmente, normalmente em `http://localhost:8501`.
 
-## Autor
+## 8. Limitações e cuidados analíticos
 
-Diego Neves
+A análise respeita algumas restrições das bases:
 
-Analista de Dados | Comunicação | Marketing
+- Três clientes faturados não possuem registros de horas.
+- Registros operacionais anteriores à vigência contratual foram excluídos das análises contratuais.
+- Receita por hora não representa lucro ou margem.
+- Os estados das entregas não comprovam cumprimento de prazos.
+- Inconsistências nas datas comerciais limitam análises de duração do ciclo de vendas.
+- Os valores contratados dos projetos pontuais não foram adicionados ao faturamento histórico, evitando possível dupla contagem.
+
+Essas limitações foram mantidas explícitas para evitar conclusões não sustentadas pelos dados.
+
+## 9. Relatório executivo
+
+O documento [Relatório Executivo](docs/relatorio_executivo.md) apresenta os cinco principais diagnósticos da consultoria, suas implicações e recomendações práticas.
+
+## 10. Autor
+
+**Diego Neves**
+
+Profissional de Comunicação e Análise de Dados, com atuação em relacionamento com clientes, processos e desenvolvimento de soluções analíticas.
+
+[GitHub](https://github.com/neves-diego/)

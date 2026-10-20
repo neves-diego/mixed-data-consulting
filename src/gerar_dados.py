@@ -99,22 +99,70 @@ def criar_contratos(clientes):
 def criar_faturamento(contratos):
     linhas = []
     numero = 1
-    for _, contrato in contratos.iterrows():
-        inicio = pd.to_datetime(contrato.data_inicio).to_period("M").to_timestamp()
-        fim = pd.to_datetime(contrato.data_fim).to_period("M").to_timestamp()
-        for mes in MESES:
-            if inicio <= mes <= fim:
-                valor = float(contrato.valor_mensal)
-                if contrato.cliente_id == "C008" and mes >= pd.Timestamp("2026-01-01"):
-                    valor *= 1.08
-                status = "Pago" if np.random.rand() >= 0.07 else "Em aberto"
-                linhas.append((f"F{numero:04d}",contrato.cliente_id,mes,mes+pd.Timedelta(days=3),round(valor,2),"Recorrente",status))
-                numero += 1
-    df = pd.DataFrame(linhas, columns=["fatura_id","cliente_id","competencia","data_emissao","valor_faturado","tipo_receita","status_pagamento"])
-    df = pd.concat([df,df.iloc[[10]]],ignore_index=True)
-    df.loc[5,"valor_faturado"] += 250
-    return df
 
+    inicio = pd.Timestamp("2025-01-01")
+    fim = pd.Timestamp("2026-06-01")
+
+    meses = pd.date_range(inicio, fim, freq="MS")
+
+    for cliente_id in contratos["cliente_id"].unique():
+
+        contratos_cliente = contratos[
+            contratos["cliente_id"] == cliente_id
+        ].copy()
+
+        for mes in meses:
+
+            contratos_ativos = contratos_cliente[
+                (pd.to_datetime(contratos_cliente["data_inicio"]) <= mes)
+                & (pd.to_datetime(contratos_cliente["data_fim"]) >= mes)
+            ]
+
+            if contratos_ativos.empty:
+                continue
+
+            valor = contratos_ativos["valor_mensal"].sum()
+
+            # Reajuste proposital para testar análise de variação
+            if cliente_id == "C008" and mes >= pd.Timestamp("2026-01-01"):
+                valor *= 1.08
+
+            status = "Pago" if np.random.rand() >= 0.07 else "Em aberto"
+
+            linhas.append(
+                (
+                    f"F{numero:04d}",
+                    cliente_id,
+                    mes,
+                    mes + pd.Timedelta(days=3),
+                    round(valor, 2),
+                    "Recorrente",
+                    status
+                )
+            )
+
+            numero += 1
+
+    df = pd.DataFrame(
+        linhas,
+        columns=[
+            "fatura_id",
+            "cliente_id",
+            "competencia",
+            "data_emissao",
+            "valor_faturado",
+            "tipo_receita",
+            "status_pagamento"
+        ]
+    )
+
+    # Anomalia proposital: duplicidade de registro
+    df = pd.concat([df, df.iloc[[10]]], ignore_index=True)
+
+    # Anomalia proposital: divergência de R$ 250
+    df.loc[5, "valor_faturado"] += 250
+
+    return df
 
 def criar_projetos():
     dados = [
@@ -134,8 +182,19 @@ def criar_projetos():
 
 
 def criar_horas(clientes):
-    ativos = clientes.loc[clientes.status == "Ativo", "cliente_id"].tolist()
-    atividades = {"Assessoria de imprensa":["Release","Follow-up","Clipping","Entrevista"],"Comunicação corporativa":["Planejamento","Newsletter","Comunicação institucional"],"Conteúdo":["Planejamento editorial","Copy","Social media"],"Design":["Peça digital","Apresentação","Material institucional"]}
+    ativos = [
+        cliente_id
+        for cliente_id in clientes.loc[clientes.status == "Ativo", "cliente_id"]
+        if cliente_id in SERVICOS
+    ]
+
+    atividades = {
+        "Assessoria de imprensa": ["Release", "Follow-up", "Clipping", "Entrevista"],
+        "Comunicação corporativa": ["Planejamento", "Newsletter", "Comunicação institucional"],
+        "Conteúdo": ["Planejamento editorial", "Copy", "Social media"],
+        "Design": ["Peça digital", "Apresentação", "Material institucional"],
+    }
+
     linhas = []
     numero = 1
     for mes in MESES:
@@ -175,7 +234,11 @@ def criar_comercial():
 
 
 def criar_entregas(clientes):
-    ativos = clientes.loc[clientes.status == "Ativo", "cliente_id"].tolist()
+    ativos = [
+    cliente_id
+    for cliente_id in clientes.loc[clientes.status == "Ativo", "cliente_id"]
+    if cliente_id in SERVICOS
+]
     tipos = {"Assessoria de imprensa":["Release","Follow-up","Entrevista","Clipping","Matéria publicada"],"Comunicação corporativa":["Planejamento","Newsletter","Comunicação institucional"],"Conteúdo":["Post","Artigo","Copy","Newsletter"],"Design":["Peça digital","Apresentação","Material institucional"]}
     linhas = []
     numero = 1
