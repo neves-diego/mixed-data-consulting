@@ -105,10 +105,20 @@ cd mixed-data-consulting
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+
+# Gerar as bases brutas fictícias para reproduzir o diagnóstico
+python src/gerar_dados.py
+
+# Abrir o notebook de diagnóstico
+jupyter notebook notebooks/01_diagnostico_dados.ipynb
+
+# Em outro terminal, iniciar o dashboard
 python -m streamlit run app.py
 ```
 
 O dashboard ficará disponível em `http://localhost:8501`.
+
+O script `src/gerar_dados.py` cria os arquivos em `data/raw/`. Essas bases são ignoradas pelo Git porque contêm dados de trabalho gerados localmente. Execute o gerador antes do notebook; os resultados salvos anteriormente foram limpos para evitar que saídas de uma execução antiga sejam confundidas com os dados atuais. O dashboard utiliza os arquivos analíticos versionados em `data/analytics/`.
 
 ## Limitações e interpretação
 
